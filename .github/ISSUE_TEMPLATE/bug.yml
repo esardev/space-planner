@@ -1,0 +1,28 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug, triage]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, what did you see?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options: [2D plan editor, 3D view, Save / share / export, Mobile, Docs]
+    validations:
+      required: true
+  - type: textarea
+    id: template
+    attributes:
+      label: Plan file or share link
+      description: Save the plan (Ctrl+S) and paste the smallest JSON that shows the problem, or the share link.
+      render: json
+  - type: input
+    id: env
+    attributes:
+      label: Browser / Node version and OS

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>space-planner — to-scale 3D room planner in the browser</title>
+    <meta
+      name="description"
+      content="Draw a floor plan in metres, add doors and windows, furnish it and walk through it in 3D. Save, share by link, screenshot and record a 360° turntable. Runs entirely in your browser."
+    />
+    <meta name="theme-color" content="#060608" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://stanisic-dev.github.io/space-planner/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="space-planner — to-scale 3D room planner" />
+    <meta
+      property="og:description"
+      content="Draw walls in metres, furnish, then orbit or walk through your room in 3D. No backend, MIT."
+    />
+    <meta property="og:url" content="https://stanisic-dev.github.io/space-planner/" />
+    <meta property="og:image" content="https://stanisic-dev.github.io/space-planner/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      try {
+        const t = localStorage.getItem('space-planner:theme');
+        document.documentElement.dataset.theme =
+          t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="app" class="app" data-mode="2d">
+      <header class="top">
+        <a
+          class="brand"
+          href="https://github.com/stanisic-dev/space-planner"
+          target="_blank"
+          rel="noopener"
+          aria-label="space-planner on GitHub"
+        >
+          <span id="logo"></span><span class="brand-name">space<b>planner</b></span>
+        </a>
+        <input id="plan-name" class="plan-name" aria-label="Plan name" maxlength="80" spellcheck="false" />
+        <div class="group tools" role="toolbar" aria-label="Drawing tools" id="tools"></div>
+        <div class="group" role="toolbar" aria-label="History">
+          <button class="ib" id="undo" aria-label="Undo (Ctrl+Z)" title="Undo · Ctrl+Z"></button>
+          <button class="ib" id="redo" aria-label="Redo (Ctrl+Shift+Z)" title="Redo · Ctrl+Shift+Z"></button>
+        </div>
+        <div class="seg" role="tablist" aria-label="View" id="modes">
+          <button role="tab" data-mode="2d" id="mode-2d" aria-selected="true"></button>
+          <button role="tab" data-mode="3d" id="mode-3d" aria-selected="false"></button>
+          <i class="seg-glow" aria-hidden="true"></i>
+        </div>
+        <div class="spacer"></div>
+        <div class="group" role="toolbar" aria-label="File" id="file"></div>
+        <button class="ib" id="theme" aria-label="Toggle dark or light theme" title="Theme"></button>
+        <button class="ib" id="help" aria-label="Keyboard shortcuts" title="Shortcuts · ?"></button>
+      </header>
+
+      <aside class="panel lib" id="lib" aria-label="Furniture library"></aside>
+
+      <section class="stage" id="stage">
+        <canvas id="plan" class="plan" aria-label="Floor plan editor" tabindex="0"></canvas>
+        <div id="gl" class="gl-host" hidden></div>
+        <div class="float-tools" id="float2d" aria-label="Plan view controls"></div>
+        <div class="float-tools three" id="float3d" aria-label="3D view controls" hidden></div>
+        <div class="hint" id="hint" aria-live="polite"></div>
+        <div class="rec-bar" id="rec" hidden>
+          <span class="rec-dot"></span><span id="rec-text">Recording</span>
+          <div class="bar"><i id="rec-fill"></i></div>
+          <button class="btn ghost sm" id="rec-stop"></button>
+        </div>
+        <div class="walk-help" id="walk-help" hidden></div>
+      </section>
+
+      <aside class="panel inspector" id="inspector" aria-label="Inspector"></aside>
+
+      <nav class="dock" aria-label="Panels">
+        <button data-sheet="lib" id="dock-lib"></button>
+        <button data-sheet="none" id="dock-stage" class="on"></button>
+        <button data-sheet="inspector" id="dock-insp"></button>
+      </nav>
+      <input type="file" id="file-open" accept=".json,application/json" hidden />
+      <input type="file" id="file-glb" accept=".glb,model/gltf-binary" hidden />
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

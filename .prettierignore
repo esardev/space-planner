@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+test-results
+playwright-report
+docs/media
+package-lock.json
+*.md

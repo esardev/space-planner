@@ -1,0 +1,56 @@
+{
+  "name": "space-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A to-scale 3D space planner in the browser: draw walls in metres, add doors and windows, furnish the room, then orbit or walk through it in Three.js. Save, share by URL, screenshot and record a 360° turntable. No backend.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p e2e/tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check:private": "node tools/check-private.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run test:coverage && npm run build && npm run test:e2e && npm run check:private"
+  },
+  "author": "Stanišić (stanisic-dev)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stanisic-dev/space-planner.git"
+  },
+  "homepage": "https://stanisic-dev.github.io/space-planner/",
+  "keywords": [
+    "threejs",
+    "3d",
+    "floor-plan",
+    "webgl",
+    "typescript",
+    "interior-design"
+  ],
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.187.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
