@@ -22,6 +22,8 @@
 
 **To-scale 3D room planner in the browser**
 
+> **A Vendreel project.** Originally published at [stanisic-dev/space-planner](https://github.com/stanisic-dev/space-planner) by Stanišić and mirrored here by Stefan Ristić ([esardev](https://github.com/esardev)), co-founder of [Vendreel](https://vendreel.com). The commit history and the MIT license are unchanged.
+
 Draw a floor plan in metres, put doors and windows in the walls, furnish it, then orbit around it or walk through it
 in 3D. Every wall has a real length you can type, every piece of furniture has its real size, and the planner tells
 you when a sofa blocks a door or a wardrobe goes into a wall. No account, no upload, no backend: the plan lives in
